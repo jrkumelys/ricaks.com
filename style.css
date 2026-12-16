@@ -1,0 +1,68 @@
+html {
+  font: 18px/1.55 Georgia, "Times New Roman", serif;
+  color: #222;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 34rem;
+  margin: 3rem auto 4rem;
+  padding: 0 1.25rem;
+}
+
+main.wide {
+  max-width: 56rem;
+}
+
+h1 {
+  font-size: 1.35rem;
+  font-weight: normal;
+  margin: 0 0 1.75rem;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: normal;
+  font-style: italic;
+  color: #777;
+  margin: 2rem 0 0.4rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  margin: 0.35rem 0;
+}
+
+a {
+  color: #1a4fb0;
+}
+
+a:visited {
+  color: #5b3a8c;
+}
+
+.back {
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
+.note {
+  color: #777;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #ddd;
+  background: #111;
+}
