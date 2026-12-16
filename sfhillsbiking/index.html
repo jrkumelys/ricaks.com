@@ -1,18 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SF hills biking</title>
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SF Bike Hills</title>
+  <meta name="description" content="Bike routes across San Francisco that avoid steep hills.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="SF Hills">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<p class="back"><a href="/">&larr; Projects</a></p>
-<h1>SF hills biking</h1>
-<!-- Placeholder. If the project is its own web app, its built files replace this folder's contents. -->
-<p class="note">Coming soon.</p>
-</main>
+  <div id="map"></div>
+
+  <aside id="panel">
+    <header>
+      <h1>SF Bike Hills</h1>
+      <div class="actions">
+        <button id="swap" type="button" disabled title="Reverse direction">Reverse</button>
+        <button id="clear" type="button" disabled>Clear</button>
+      </div>
+    </header>
+
+    <p id="hint">Tap the map to set a start, then a destination.</p>
+
+    <label class="slider">
+      <span class="ends"><span>Shortest</span><span>Flattest</span></span>
+      <input id="flat" type="range" min="0" max="100" value="70" aria-label="Shortest to flattest">
+    </label>
+
+    <label class="slider">
+      <span class="ends"><span>Any street</span><span>Bike-friendly</span></span>
+      <input id="comfort" type="range" min="0" max="100" value="50" aria-label="Any street to bike-friendly">
+    </label>
+
+    <section id="result" hidden>
+      <div class="stats">
+        <div><span id="s-dist" class="big"></span><span class="unit">distance</span></div>
+        <div><span id="s-climb" class="big"></span><span class="unit">climb</span></div>
+        <div><span id="s-max" class="big"></span><span class="unit">steepest</span></div>
+      </div>
+      <p id="compare" class="muted"></p>
+      <p id="friendly" class="muted"></p>
+      <div id="profile" aria-label="Elevation profile"></div>
+      <p id="walk" class="muted" hidden></p>
+    </section>
+
+    <div class="legend" aria-label="Legend">
+      <span class="legend-title">Steepest climb per block</span>
+      <ul id="legend"></ul>
+    </div>
+
+    <div class="overlays">
+      <span class="legend-title">Show on map</span>
+      <div class="toggles" role="group" aria-label="Map overlays">
+        <button type="button" id="ov-steep" aria-pressed="false">Steepness</button>
+        <button type="button" id="ov-elev" aria-pressed="false">Elevation</button>
+        <button type="button" id="ov-bike" aria-pressed="false">Bike lanes</button>
+      </div>
+      <p id="ov-steep-key" class="muted" hidden>Every street, colored as in the legend above. Steeper streets are drawn wider.</p>
+      <div id="ov-elev-key" class="key" hidden></div>
+      <ul id="ov-bike-key" class="key-list" hidden></ul>
+    </div>
+
+    <footer class="muted">
+      Elevation: USGS 3DEP 1 m lidar. Streets: © OpenStreetMap contributors.
+      <button id="credits-open" type="button" class="link">Credits</button>
+    </footer>
+  </aside>
+
+  <dialog id="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Credits</h2>
+    <p>Made by Ricardo Kumelys. Everything is served from this site; it calls no outside servers.</p>
+    <dl>
+      <dt>Streets and paths</dt>
+      <dd>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</dd>
+      <dt>Elevation</dt>
+      <dd>USGS 3D Elevation Program, 1 m lidar (2023). Public domain.</dd>
+      <dt>Map</dt>
+      <dd>Tiles and styles from <a href="https://protomaps.com">Protomaps</a> (OpenStreetMap data; styles BSD-3, design CC0).
+        Labels in Noto Sans (SIL Open Font License).</dd>
+      <dt>Software</dt>
+      <dd><a href="https://maplibre.org">MapLibre GL JS</a> and
+        <a href="https://github.com/protomaps/PMTiles">PMTiles</a>, BSD-3.</dd>
+    </dl>
+    <p class="muted">This site's route data and map tiles are derived from OpenStreetMap and
+      available under the ODbL 1.0. <a id="licenses-link" href="licenses.txt">Full license texts</a>.</p>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/pmtiles.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

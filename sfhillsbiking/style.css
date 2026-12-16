@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --ink: #161616;
+  --muted: #5f5f5f;
+  --line: #dedede;
+  --bg: #ffffff;
+  --accent: #161616;
+  --disabled: #b0b0b0;
+  --hover: #9a9a9a;
+  --error: #a1251b;
+  --grid: #ececec;
+  --axis: #cfcfcf;
+  --area: #eeeeee;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+#map { position: fixed; inset: 0; }
+
+#panel {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 320px;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px 12px;
+}
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+h1 { font-size: 15px; font-weight: 600; margin: 0; }
+.actions { display: flex; gap: 6px; }
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+button:disabled { color: var(--disabled); cursor: default; }
+button:not(:disabled):hover { border-color: var(--hover); }
+
+#hint { margin: 10px 0 4px; color: var(--muted); }
+#hint.error { color: var(--error); }
+
+.slider { display: block; margin: 12px 0 4px; }
+.slider .ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.slider input { width: 100%; margin: 4px 0 0; accent-color: var(--accent); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.stats div { display: flex; flex-direction: column; }
+.big { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.unit { font-size: 12px; color: var(--muted); }
+.muted { color: var(--muted); font-size: 12.5px; }
+#compare { margin: 6px 0 0; min-height: 1.4em; }
+#walk { margin: 4px 0 0; }
+
+#profile { margin-top: 10px; position: relative; touch-action: none; }
+#profile svg { display: block; width: 100%; height: auto; overflow: visible; }
+#profile .grid { stroke: var(--grid); }
+#profile .axis { stroke: var(--axis); }
+#profile .area { fill: var(--area); }
+#profile .line, #profile .cursor { stroke: var(--ink); }
+#profile text { fill: var(--muted); font-size: 9.5px; }
+#profile .tip {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: 11.5px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 3px; padding: 1px 5px; white-space: nowrap; pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.legend-title { font-size: 12px; color: var(--muted); }
+.legend ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.legend li { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; }
+
+.overlays { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.toggles { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.toggles button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.overlays .muted { margin: 6px 0 0; }
+.key { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.key .bar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; }
+.key .bar i { flex: 1; }
+.key .ticks { display: flex; justify-content: space-between; margin-top: 3px; }
+.key-list[hidden] { display: none; }
+.key-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; }
+.key-list i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+footer { margin-top: 10px; font-size: 11px; }
+
+.pin {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); color: var(--bg); border: 2px solid var(--bg);
+  font-size: 11px; font-weight: 600; display: grid; place-items: center;
+  cursor: grab;
+}
+.pin.b { background: var(--bg); color: var(--ink); border-color: var(--ink); }
+.hover-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+
+/* dark: follows the system setting. Route colors switch in app.js (GRADE_COLORS). */
+button.link { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+#credits {
+  max-width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto;
+  padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font-size: 13.5px; line-height: 1.45;
+}
+#credits::backdrop { background: rgba(0, 0, 0, 0.35); }
+#credits h2 { margin: 0 0 8px; font-size: 16px; }
+#credits dl { margin: 10px 0; }
+#credits dt { font-weight: 600; margin-top: 8px; }
+#credits dd { margin: 2px 0 0; }
+#credits a { color: inherit; }
+#credits form { margin: 12px 0 0; text-align: right; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececec;
+    --muted: #a3a3a3;
+    --line: #333333;
+    --bg: #1a1a1a;
+    --accent: #ececec;
+    --disabled: #5c5c5c;
+    --hover: #6e6e6e;
+    --error: #ff8a7a;
+    --grid: #2a2a2a;
+    --axis: #444444;
+    --area: #2b2b2b;
+  }
+  .maplibregl-ctrl-group { background: var(--bg); }
+  .maplibregl-ctrl-group button + button { border-top-color: var(--line); }
+  .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+  .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(26, 26, 26, 0.8); color: var(--muted); }
+  .maplibregl-ctrl-attrib a { color: var(--muted); }
+  .maplibregl-ctrl-attrib-button { filter: invert(1); }
+}
+
+/* phone: panel becomes a bottom sheet */
+@media (max-width: 640px) {
+  #panel {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto;
+    max-height: 48vh;
+    border-radius: 10px 10px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .maplibregl-ctrl-bottom-right { bottom: 48vh; }
+}
